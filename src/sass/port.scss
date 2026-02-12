@@ -1,0 +1,1122 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(#1a1b1c,#000);
+    font-family: "poppins", sans-serif;
+    font-weight: 600;
+    overflow: hidden;
+}
+.navContainer{
+    width: 100vw;
+    height: 5vh;
+    background: #000;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 0 4px #000;
+    nav{
+        h1{
+            font-size: 40px;
+            text-shadow: 
+            0 0 2px teal,
+            0 2px 5px teal,
+            0 -2px 5px lightcoral
+            ;
+            cursor: pointer;
+            animation: comletLef 0.4s ease-in-out;
+        }
+        h1:hover{
+            text-shadow: 2px 2px 5px teal,
+             -2px -2px 5px lightcoral;
+        }
+    }
+    nav{
+        width: 50%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        ul{
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            align-content: center;
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: splash 0.3s ease-in-out;
+            li{
+                padding: 0 10px;
+                a{
+                    text-decoration: none;
+                    font-size: 15px;
+                    color: teal;
+                    transition: all 0.3s;
+                    position: relative;
+                    text-align: center;
+                    font-weight: 700;
+                    span{
+                        color: rgb(173, 62, 62);
+                        font-size: 5px;
+                        position: absolute;
+                        left: 0%;
+                        top: -40%;
+                        display: none;
+                    }
+                }
+                a:hover{
+                    color: white;   
+                }
+                a:hover span{
+                    display: block;
+                }
+            }
+        }
+        @keyframes splash {
+            from { transform: translateY(-1000px); }
+            to { transform: translateY(0px); }
+        }
+    }
+    nav{
+        input{
+            padding: 10px;
+            width:60%;
+            background: #000;
+            border: 2px solid teal;
+            border-radius: 3px;
+            outline: none;
+            color: #ddd;
+            animation: comLef 0.6s ease-in-out;
+        }
+        .clsbtnSRCH{
+            padding: 10px;
+            border: 2px solid teal;
+            background: transparent;
+            color: teal;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        .clsbtnSRCH:hover{
+            background: teal;
+            color: black;
+            border: 2px solid black;
+            border-radius: 4px;
+        }
+    }
+    @keyframes comLef {
+        from { transform: translateY(-1000px); width: 0%; }
+        to { transform: translateY(0px); width: 60%;}
+    }
+    nav{
+        .btnSRCH{
+            padding: 10px 25px;
+            border: 2px solid teal;
+            background: transparent;
+            border-radius: 4px;
+            box-shadow: 0 0 4px teal;
+            cursor: pointer;
+            color: red;
+            transition: all 0.3s;
+            animation: cols 1s ease-in-out;
+        }
+        .btnSRCH:hover{
+            color: #ddd;
+            background: teal;
+            border: 2px solid #ddd;
+        }
+        .btnSRCH:active{
+            background: #000;
+        }
+        @keyframes cols {
+            0%{ box-shadow: 0 5px 2px black; }
+            25% { box-shadow: 5px 0px 2px teal; }
+            50% { box-shadow: -5px 0 2px black; }
+            75% { box-shadow: 0 -5px 2px teal; }
+            100% { box-shadow: 0 0 2px teal; }
+        }
+    }
+}
+.mainContent{
+    width: 100vw;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    .topSide{
+        width: 100%;
+        height: 50%;
+        overflow: hidden;
+        .profile{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+            img{
+                width: 300px;
+                height: 300px;
+                border-radius: 50%;
+                border: 8px solid transparent;
+                padding: 5px;
+                object-fit: cover;
+                object-position: top;
+                box-shadow: 
+                0 0 2px rgba(266, 266, 266, 0.5),
+                0 10px 5px teal,
+                0 -2px 5px lightcoral
+                ;
+                cursor: pointer;
+                transition: all 0.3s;   
+                perspective: 1000px;
+                transform-style: preserve-3d;
+                transition: transform 0.8s;
+                animation:
+                shakeCol 2s linear infinite,
+                shakecolor 1s ease-in-out
+                ;
+            }
+            @keyframes shakeCol {
+                0% { box-shadow: 3px 0 4px teal; }
+                20% { box-shadow: 3px 3px 4px lightcoral; }
+                30% { box-shadow: 0 3px 4px teal; }
+                40% { box-shadow: -3px -3px 4px lightcoral; }
+                50% { box-shadow: -3px 0px 4px teal; }
+                60% { box-shadow: -3px 3px 4px lightcoral; }
+                70% { box-shadow: 0 -3px 4px teal; }
+                80% { box-shadow: 0 0 4px lightcoral; }
+                90% { box-shadow: 0 3px 4px teal; }
+            }
+            @keyframes shakecolor {
+                from { transform: rotateY(180deg)
+                     rotateX(180deg); }
+                to { transform: rotateY(360deg),
+                     rotateX(360deg); }
+            }
+            img:hover{
+                box-shadow:
+                 0 0 2px teal,
+                  0 0 5px lightcoral;
+                  animation-play-state: paused;
+            }
+            h2{
+                font-size: 40px;
+                color: lightcoral;
+                letter-spacing: 3px;
+                text-shadow: 1px 2px 4px #ddd;
+                animation: setName 1s ease-in-out;
+                perspective: 1000px;
+                transition: transform 0.8s;
+                transform-style: preserve-3d;
+                animation: titleHome 0.5s ease-in-out;
+                @keyframes titleHome {
+                    from { transform: scale(0.5) }
+                }
+                span{
+                    color: teal;
+                    margin-left: 10px;
+                }
+            }
+            @keyframes setName {
+                from { transform: scale(0.5); }
+                to { transform: scale(1); }
+            }
+        }
+    }
+    .botSide{
+        width: 100%;
+        height: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        .leftDET{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            h1{
+                color: teal;
+                font-size: 40px;
+                margin-bottom: 5px;
+                animation: comletLef 0.8s ease-in-out;
+            }
+            h3{
+                color: lightcoral;
+                margin: 5px 0px;
+                animation: comletLef 0.6s ease-in-out;
+            }
+            p{
+                color: transparent;
+                margin: 5px 0;
+                text-shadow: 0 0 2px rgba(266, 266, 266, 0.4);
+                animation: comletLef 0.4s ease-in-out;
+            }
+            button{
+                padding: 10px 30px;
+                background: transparent;
+                border: 2px solid teal;
+                color: teal;
+                display: flex;
+                align-items: center;
+                width: auto;
+                height: auto;
+                margin-top: 10px;
+                transition: all 0.25s;
+                justify-content: space-around;
+                cursor: pointer;
+                animation: comletLef 0.2s ease-in-out;
+                i{
+                    margin-left: 15px;
+                    animation: iLeft 0.7s linear infinite;
+                }
+                @keyframes iLeft {
+                    from { margin-left: 10px; }
+                    to { margin-left: 15px; }
+                }
+            }
+            button:hover{
+                color: #000;
+                background: teal;
+            }
+            @keyframes comletLef {
+                from { transform: translateX(-1000px); }
+                to { transform: translateX(0px); }
+            }
+        }
+        .righDET{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            .skillSets{
+                width: 95%;
+                height: 95%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                h2{
+                    color: transparent;
+                    text-shadow: 0 0 2px #ddd;
+                    font-size: 40px;
+                    margin-bottom: 20px;
+                }
+            }
+            .skills{
+                width: 80%;
+                height: 40%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+                overflow: hidden;
+                button{
+                    width: 100px;
+                    height: 40px;
+                    display: flex;
+                    align-content: center;
+                    align-items: center;
+                    justify-content: space-around;
+                    margin: 5px 10px;
+                    background: transparent;
+                    // background: rgba(266, 266, 266, 0.4);
+                    border: 1px solid rgba(266, 266, 266, 0.4);
+                    border-radius: 4px;
+                    color: #ddd;
+                    padding: 5px;
+                    cursor: pointer;
+                    box-shadow: 
+                    0 0 5px #ddd,
+                    0 2px 4px lightcoral,
+                    2px 0 4px teal
+                    ;
+                    transition: all 0.25s;
+                    span{
+                        color: lightcoral;
+                    }
+                    animation: popOver 0.4s ease-in-out;
+                }
+                button:hover{
+                    background: rgba(266, 266, 266, 0.2);
+                    transform: scale(1.1);
+                }
+                @keyframes popOver {
+                    from { transform: scale(0.5); }
+                    to { transform: scale(1); }
+                }
+            }
+        }
+    }
+}
+.signInPage{
+    width: 100vw;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    perspective: 1000px;
+    .signContainer{
+        width: 30vw;
+        height: 40vh;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-direction: column;
+        border-radius: 10px;    
+        box-shadow:
+        0 0 10px #ddd,
+        0 2px 5px teal,
+        0 -2px 5px lightcoral
+        ;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        animation: rot 0.5s ease-in-out;
+        @keyframes rot {
+            from { transform: rotateY(180deg); opacity: 0.2; }
+            to { opacity: 1; }
+        }
+        .head{
+            width: 100%;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            h2{
+                color: teal;
+                font-size: 40px;
+                text-shadow: 1px 1px 2px lightcoral;
+            }
+        }
+        .getnameProof{
+            width: 100%;
+            height: 14%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            input{
+                width: 80%;
+                height: 40px;
+                background: transparent;
+                border: 2px solid teal;
+                padding: 4px;
+                outline: none;
+                color: #ddd;
+                box-shadow: 
+                0 0 5px #ddd,
+                0 2px 2.5px teal,
+                0 -2px 2.5px lightcoral
+                ;
+            }
+        }
+        .getpassProof{
+            width: 100%;
+            height: 14%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            input{
+                width: 80%;
+                height: 40px;
+                background: transparent;
+                border: 2px solid teal;
+                padding: 4px;
+                outline: none;
+                color: #ddd;
+                box-shadow: 
+                0 0 5px #ddd,
+                0 2px 2.5px teal,
+                0 -2px 2.5px lightcoral
+                ;
+            }
+        }
+        .getLinkSignUp{
+            width: 100%;
+            height: 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            a{
+                color: blue;
+                text-decoration: none;
+            }
+        }
+        .buttonSets{
+            width: 100%;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            button{
+                padding: 10px 25px;
+                background: transparent;
+                border: 2px solid teal;
+                box-shadow: 
+                0 0 5px #ddd,
+                0 2px 2.5px teal,
+                0 -2px 2.5px lightcoral
+                ;
+                color: #ddd;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            button[type='button']{
+                color: lightgreen;
+                font-weight: 600;
+            }
+            button[type='button']:hover{
+                color: black;
+                background: teal;
+            }
+            button[type='reset']{
+                color: lightcoral;
+                font-weight: 600;
+            }
+            button[type='reset']:hover{
+                color: black;
+                background: teal;
+            }
+        }
+    }
+    .signUpContainer{
+        width: 30vw;
+        height: 40vh;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-direction: column;
+        border-radius: 10px;    
+        box-shadow:
+        0 0 10px #ddd,
+        0 2px 5px teal,
+        0 -2px 5px lightcoral
+        ;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        animation: rot 0.5s ease-in-out;
+        @keyframes rot {
+            from { transform: rotateY(180deg); }
+        }
+        .head{
+            width: 100%;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            h2{
+                color: teal;
+                font-size: 40px;
+                text-shadow: 1px 1px 2px lightcoral;
+            }
+        }
+        .getnameProof{
+            width: 100%;
+            height: 14%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            input{
+                width: 80%;
+                height: 40px;
+                background: transparent;
+                border: 2px solid teal;
+                padding: 4px;
+                outline: none;
+                color: #ddd;
+                box-shadow: 
+                0 0 5px #ddd,
+                0 2px 2.5px teal,
+                0 -2px 2.5px lightcoral
+                ;
+            }
+        }
+        .getpassProof{
+            width: 100%;
+            height: 14%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            input{
+                width: 80%;
+                height: 40px;
+                background: transparent;
+                border: 2px solid teal;
+                padding: 4px;
+                outline: none;
+                color: #ddd;
+                box-shadow: 
+                0 0 5px #ddd,
+                0 2px 2.5px teal,
+                0 -2px 2.5px lightcoral
+                ;
+            }
+        }
+        .getLinkSignUp{
+            width: 100%;
+            height: 10%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            a{
+                color: blue;
+                text-decoration: none;
+            }
+        }
+        .buttonSets{
+            width: 100%;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            button{
+                padding: 10px 25px;
+                background: transparent;
+                border: 2px solid teal;
+                box-shadow: 
+                0 0 5px #ddd,
+                0 2px 2.5px teal,
+                0 -2px 2.5px lightcoral
+                ;
+                color: #ddd;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            button[type='button']{
+                color: lightgreen;
+                font-weight: 600;
+            }
+            button[type='button']:hover{
+                color: black;
+                background: teal;
+            }
+            button[type='reset']{
+                color: lightcoral;
+                font-weight: 600;
+            }
+            button[type='reset']:hover{
+                color: black;
+                background: teal;
+            }
+        }
+    }
+}
+.categoryPage{
+    width: 100vw;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    .leftCat{
+        width: 20%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        box-shadow: 1px 1px 0.5px #ccc;
+        .selectCat{
+            width: 90%;
+            height: 90%;
+            display: flex;
+            justify-content: start;
+            flex-direction: column;
+            align-items: center;
+            perspective: 1000px;
+            select{
+                width: 95%;
+                height: 10%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 2px solid teal;
+                background: transparent;
+                font-size: 18px;
+                padding: 10px;
+                outline: none;
+                margin: 5px 0;
+                border-radius: 5px;
+                box-shadow:
+                0 2px 2px teal,
+                -1px -1px 2px lightcoral
+                ;
+                color: lightcoral;
+                transition: transform 0.8s;
+                transform-style: preserve-3d;
+                animation: lefSelCat 0.5s ease-in-out;
+                @keyframes lefSelCat {
+                    from { transform: translateX(-500px) rotateY(90deg); }
+                }
+                option{
+                    width: 100%;
+                    color: teal;
+                    background: #1a1b1c ;
+                }
+            }
+            button{
+                padding: 15px;
+                width: 75%;
+                margin: 10px 0;
+                border: 2px solid teal;
+                background: transparent;
+                color: lightcoral;  
+                cursor: pointer;
+                transition: all 0.4s;
+                animation: lefSelCat 0.5s ease-in-out;
+            }
+            button:hover{
+                background: teal;
+                color: #000;
+            }
+        }
+    }
+    .righCat{
+        width: 80%;
+        height: 95%;
+        display: flex;
+        align-items: self-start;
+        justify-content: center;
+        .graphCat{
+            width: 95%;
+            height: 95%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;  
+            .graphSetsCat{
+                width: 95%;
+                height: 100%;
+                padding: 5px;
+                margin: 5px;
+                display: flex;
+                align-items: center;
+                flex-direction: row;
+                justify-content: space-around;
+                .lineCat{
+                    width: 5%;
+                    height: 95%;
+                    background: rgba(266, 266, 266, 0.4);
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: end;
+                    justify-content: end;
+                    box-shadow: 0 2px 2px teal;
+                    .lineSkillCat{
+                        width: 100%;
+                        height: 85%;
+                        background: #000;
+                        border-radius: 10px;
+                        color: teal;
+                        text-align: center; 
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        animation: heigh 0.5s ease-in-out;
+                        cursor: pointer;
+                        transition: all 0.4s;
+                        h4{
+                            transform: rotate(270deg);
+                        }
+                        @keyframes heigh {
+                            from { height: 0%; }
+                        }
+                    }
+                    .lineSkillCat:hover{
+                        background: #534d4d;
+                    }
+                }
+            }
+        }
+    }
+}
+.chatBOT{
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    top: 12%;
+    left: 86%;
+    background: #ccc5c5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: 2px solid teal;
+    background: transparent;
+    box-shadow: 
+    0 0 2px #ddd,
+    0 3px 4px teal,
+    0 -3px 4px lightcoral
+    ;
+    cursor: pointer;
+    h1{
+        color: teal;
+        font-size: 20px;
+    }
+}
+.chatBOT:hover{
+    color: black;
+    background: #474545;
+    animation: bot 0.8s linear infinite;
+}
+@keyframes bot {
+    0% { box-shadow: 0 0 2.5px #ddd; }
+    25% { box-shadow: 0 2px 2.5px teal; }
+    50% { box-shadow: 2px 2px 2.5px lightcoral; }
+    75% { box-shadow: -2px 0 2.5px teal; }
+    85% { box-shadow: 0 -2px 2.5px lightcoral; }
+    100% { box-shadow:  0 4px 2.5px teal; }
+}
+.chatBOTDetails{
+    width: 100vw;
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px cyan inset;
+    .chatBOX{
+        width: 40vw;
+        height: 60vh;
+        box-shadow: 0 0 15px teal inset;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-direction: column;
+        transition: transform 2s;
+        transform-style: preserve-3d;
+        animation: rotAI 0.5s ease-in-out;
+        @keyframes rotAI {
+            from{ transform: rotateZ(180deg)scale(0.2)}
+        }
+        .headChat{
+            width: 100%;
+            height: 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            overflow: hidden;
+            h2{
+                color: teal;
+                text-shadow: 0 0 2px #ddd;
+                font-weight: 800;
+                font-size: 35px;
+                animation: lefComAI 0.4s ease-in-out;
+            }
+            @keyframes lefComAI {
+                from{
+                    margin-left: 1500px;
+                }
+                to{
+                    margin: 0px;
+                }
+            }
+            button{
+                padding: 10px;
+                background: lightcoral;
+                border: none;
+                color: red;
+                font-size: 18px;
+                font-weight: 700;
+                border-radius: 5px;
+                transition: all 0.35s;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            button:hover{
+                color: red;
+                background: transparent;
+                box-shadow: 0 0 5px red inset;    
+            }
+        }
+        .messageChat{
+            width: 100%;
+            height: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: start;
+            flex-direction: column;
+            padding: 0px 20px;
+            overflow: scroll;
+            overflow-x: hidden;
+            p{
+                width: 100%;
+                height: 10%;
+                display: flex;
+                align-items: center;
+                justify-content: end;
+                color: #ddd;
+            }
+            h6{
+                width: 100%;
+                height: 10%;
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                color: lightcoral;
+                font-size: 16px;
+            }
+        }
+        .messageChat::-webkit-scrollbar {
+            display: none;
+        }
+
+        .btnChatBox{
+            width: 100%;
+            height: 20%;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            overflow: hidden;
+            input{
+                width: 70%;
+                padding: 10px;
+                border-radius: 5px;
+                border: none;
+                background: transparent;
+                box-shadow: 0 0 5px #ddd inset;
+                color: #ddd;
+                outline: none;
+                transition: box-shadow 0.4s ;
+                animation: comInpAi 0.5s ease-in-out;
+            }
+            @keyframes comInpAi {
+                from{
+                    transform: translateY(1500px);
+                }
+            }
+            input:focus{
+                box-shadow: 0 0 5px lightcoral;
+            }
+            button{
+                padding: 10px;
+                background: none;
+                border: none;
+                box-shadow: 0 0 5px #ddd inset;
+                color: teal;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: all 0.3s;
+                width: 10%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            button:hover{
+                background: teal;
+                color: #000;
+                box-shadow: 0 0 2px cyan;
+            }
+        }
+    }
+
+}
+body::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari */
+}
+.about-wrapper {
+  width: 100vw;
+  height: 95vh;
+  background: radial-gradient(circle at top, #0f172a, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.about-glass {
+  width: 90%;
+  height: 85%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  padding: 40px;
+  gap: 40px;
+  box-shadow: 0 0 50px rgba(0,255,255,0.15);
+}
+
+/* LEFT */
+.about-left {
+  flex: 1;
+  color: white;
+}
+
+.about-left h1 {
+  font-size: 3.5rem;
+  background: linear-gradient(90deg, cyan, #4f46e5);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.about-sub {
+  font-size: 1.3rem;
+  margin: 15px 0;
+}
+
+.about-sub span {
+  color: cyan;
+  font-weight: bold;
+}
+
+.about-text {
+  line-height: 1.8;
+  margin-top: 20px;
+  color: #d1d5db;
+}
+
+.about-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.about-stats div {
+  text-align: center;
+}
+
+.about-stats h2 {
+  font-size: 2.5rem;
+  color: cyan;
+}
+
+/* RIGHT */
+.about-right {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+
+.skill-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 25px;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: 0.4s;
+}
+
+.skill-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 25px cyan;
+}
+
+.skill-card h3 {
+  color: cyan;
+  margin-bottom: 10px;
+}
+/* ============================
+   RESPONSIVE DESIGN
+============================ */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .about-glass {
+    flex-direction: column;
+    height: auto;
+    padding: 30px;
+  }
+
+  .about-left h1 {
+    font-size: 2.8rem;
+    text-align: center;
+  }
+
+  .about-sub {
+    text-align: center;
+  }
+
+  .about-stats {
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .about-right {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-wrapper {
+    height: auto;
+    min-height: 95vh;
+    padding: 30px 10px;
+  }
+
+  .about-glass {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .about-left h1 {
+    font-size: 2.3rem;
+  }
+
+  .about-sub {
+    font-size: 1.1rem;
+  }
+
+  .about-text {
+    font-size: 0.95rem;
+  }
+
+  .about-stats {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 30px;
+  }
+
+  .about-stats h2 {
+    font-size: 2rem;
+  }
+
+  .about-right {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .about-left h1 {
+    font-size: 2rem;
+  }
+
+  .about-sub {
+    font-size: 1rem;
+  }
+
+  .skill-card {
+    padding: 18px;
+  }
+
+  .skill-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .skill-card p {
+    font-size: 0.9rem;
+  }
+}
